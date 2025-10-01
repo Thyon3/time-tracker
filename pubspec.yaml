@@ -48,3 +48,5 @@ flutter:
   uses-material-design: true
   assets:
     - assets/time-tracking.svg
+    - assets/images/
+    - assets/images/logo.png
