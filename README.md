@@ -1,103 +1,178 @@
-# Time Tracking app with Flutter & Firebase
+# Time Tracker
 
-A time tracking application built with Flutter & Firebase: 
-
-![](/.github/images/time-tracker-screenshots.png)
-
-This is intended as a **reference app** based on my [Riverpod Architecture](https://codewithandrea.com/articles/flutter-app-architecture-riverpod-introduction/).
-
-> **Note**: this project used to be called "Started Architecture for Flutter & Firebase" (based on this [old article](https://codewithandrea.com/videos/starter-architecture-flutter-firebase/)). As of January 2023, it follows my updated [Riverpod Architecture](https://codewithandrea.com/articles/flutter-app-architecture-riverpod-introduction/), using the latest packages.
-
-## Flutter web preview
-
-A Flutter web preview of the app is available here:
-
-- [Time Tracker | Flutter web demo](https://starter-architecture-flutter.web.app)
+A comprehensive time tracking application built with Flutter and Firebase for managing work hours and job billing.
 
 ## Features
 
-- **Simple onboarding page**
-- **Full authentication flow** (using email & password)
-- **Jobs**: users can view, create, edit, and delete their own private jobs (each job has a name and hourly rate)
-- **Entries**: for each job, user can view, create, edit, and delete the corresponding entries (an entry is a task with a start and end time, with an optional comment)
-- **A report page** that shows a daily breakdown of all jobs, hours worked and pay, along with the totals.
+- **Time Tracking**: Track work hours with start and end times
+- **Job Management**: Create, edit, and delete jobs with hourly rates
+- **Entry Management**: Add time entries to jobs with comments
+- **Authentication**: Secure email/password authentication
+- **Real-time Sync**: Data synchronization across devices
+- **Reports**: Daily breakdown of hours worked and earnings
+- **Multi-platform**: Works on Android, iOS, and Web
 
-All the data is persisted with Firestore and is kept in sync across multiple devices.
+## Screenshots
 
-## Roadmap
+![Time Tracker App](/.github/images/time-tracker-screenshots.png)
 
-- [ ] Add missing tests
-- [x] Stateful Nested Navigation (available since GoRouter 7.1)
-- [ ] Use controllers / notifiers consistently across the app (some code still needs to be updated)
-- [ ] Add localization
-- [ ] Use the new Firebase UI packages where useful
-- [ ] Responsive UI
+## Technologies
 
-> This is a tentative roadmap. There is no ETA for any of the points above. This is a low priority project and I don't have much time to maintain it.
+### Core Framework
+- **Flutter**: Cross-platform UI framework
+- **Dart**: Programming language
 
-## Relevant Articles
+### State Management
+- **Riverpod**: Reactive state management
+- **Riverpod Generator**: Code generation for state management
 
-The app is based on my Flutter Riverpod architecture, which is explained in detail here:
+### Backend & Database
+- **Firebase Authentication**: User authentication
+- **Cloud Firestore**: Real-time NoSQL database
+- **Firebase UI Auth**: Pre-built authentication UI
 
-- [Flutter App Architecture with Riverpod: An Introduction](https://codewithandrea.com/articles/flutter-app-architecture-riverpod-introduction/)
-- [Flutter Project Structure: Feature-first or Layer-first?](https://codewithandrea.com/articles/flutter-project-structure/)
-- [Flutter App Architecture: The Repository Pattern](https://codewithandrea.com/articles/flutter-repository-pattern/)
-- [How to Build a Robust Flutter App Initialization Flow with Riverpod](https://codewithandrea.com/articles/robust-app-initialization-riverpod/)
+### Navigation & Routing
+- **GoRouter**: Declarative navigation
+- **Deep Linking**: Custom URL scheme support
 
-More more info on Riverpod, read this:
+### UI & Utilities
+- **Material Design 3**: Modern UI components
+- **Firebase UI Firestore**: Paginated list views
+- **RxDart**: Reactive programming extensions
+- **Intl**: Internationalization and formatting
+- **Equatable**: Value equality
+- **Mocktail**: Testing framework
 
-- [Flutter Riverpod 2.0: The Ultimate Guide](https://codewithandrea.com/articles/flutter-state-management-riverpod/)
+## Getting Started
 
-## Packages in use
+### Prerequisites
 
-These are the main packages used in the app:
+- Flutter SDK 3.6.0 or higher
+- Dart SDK compatible with Flutter version
+- Firebase project (optional for local development)
 
-- [Flutter Riverpod](https://pub.dev/packages/flutter_riverpod) for data caching, dependency injection, and more
-- [Riverpod Generator](https://pub.dev/packages/riverpod_generator) and [Riverpod Lint](https://pub.dev/packages/riverpod_lint) for the latest Riverpod APIs
-- [GoRouter](https://pub.dev/packages/go_router) for navigation
-- [Firebase Auth](https://pub.dev/packages/firebase_auth) and [Firebase UI Auth](https://pub.dev/packages/firebase_ui_auth) for authentication
-- [Cloud Firestore](https://pub.dev/packages/cloud_firestore) as a realtime database
-- [Firebase UI for Firestore](https://pub.dev/packages/firebase_ui_firestore) for the `FirestoreListView` widget with pagination support
-- [RxDart](https://pub.dev/packages/rxdart) for combining multiple Firestore collections as needed
-- [Intl](https://pub.dev/packages/intl) for currency, date, time formatting
-- [Mocktail](https://pub.dev/packages/mocktail) for testing
-- [Equatable](https://pub.dev/packages/equatable) to reduce boilerplate code in model classes
+### Installation
 
-See the [pubspec.yaml](pubspec.yaml) file for the complete list.
+1. Clone the repository:
+   ```bash
+   git clone <repository-url>
+   cd time_tracker
+   ```
 
-## Running the project with Firebase
+2. Install dependencies:
+   ```bash
+   flutter pub get
+   ```
 
-To use this project with Firebase, follow these steps:
+3. Run the app:
+   ```bash
+   flutter run
+   ```
 
-- Create a new project with the Firebase console
-- Enable Firebase Authentication, along with the Email/Password Authentication Sign-in provider in the Firebase Console (Authentication > Sign-in method > Email/Password > Edit > Enable > Save)
-- Enable Cloud Firestore
+### Firebase Setup
 
-Then, follow one of the two approaches below. 
+1. Create a Firebase project at https://console.firebase.google.com
+2. Enable Authentication and Firestore
+3. Configure Firebase for your platforms:
 
-### 1. Using the CLI
+#### Using FlutterFire CLI (Recommended)
+```bash
+flutterfire configure
+```
 
-Make sure you have the Firebase CLI and [FlutterFire CLI](https://pub.dev/packages/flutterfire_cli) installed.
+#### Manual Setup
+- **Android**: Add `google-services.json` to `android/app/`
+- **iOS**: Add `GoogleService-Info.plist` to `ios/Runner/`
+- **Web**: Add Firebase config to your web app
 
-Then run this on the terminal from the root of this project:
+## Project Structure
 
-- Run `firebase login` so you have access to the Firebase project you have created
-- Run `flutterfire configure` and follow all the steps
+```
+lib/
+├── src/
+│   ├── app.dart                 # Main app widget
+│   ├── constants/              # App constants
+│   ├── features/               # Feature modules
+│   │   ├── authentication/     # Auth screens & logic
+│   │   ├── entries/           # Time entries
+│   │   └── jobs/              # Job management
+│   ├── routing/               # Navigation configuration
+│   ├── theme/                 # App theming
+│   └── utils/                 # Utility functions
+└── main.dart                 # App entry point
+```
 
-For more info, follow this guide:
+## Build & Deploy
 
-- [How to add Firebase to a Flutter app with FlutterFire CLI](https://codewithandrea.com/articles/flutter-firebase-flutterfire-cli/)
+### Web
+```bash
+flutter build web --web-renderer canvaskit
+```
 
-### 2. Manual way (not recommended)
+### Android
+```bash
+flutter build apk --release
+```
 
-If you don't want to use FlutterFire CLI, follow these steps instead:
+### iOS
+```bash
+flutter build ios --release
+```
 
-- Register separate iOS, Android, and web apps in the Firebase project settings.
-- On Android, use `com.example.starter_architecture_flutter_firebase` as the package name.
-- then, [download and copy](https://firebase.google.com/docs/flutter/setup#configure_an_android_app) `google-services.json` into `android/app`.
-- On iOS, use `com.example.starterArchitectureFlutterFirebase` as the bundle ID.
-- then, [download and copy](https://firebase.google.com/docs/flutter/setup#configure_an_ios_app) `GoogleService-Info.plist` into `iOS/Runner`, and add it to the Runner target in Xcode.
+## Key Features Explained
 
-That's it. Have fun!
+### Job Management
+- Create jobs with custom names and hourly rates
+- Edit existing job details
+- Delete jobs (only if no entries exist)
+- View all jobs in a organized list
 
-## [License: MIT](LICENSE.md)
+### Time Entry Tracking
+- Start and stop timers for precise time tracking
+- Add manual time entries
+- Include comments for each entry
+- Edit and delete existing entries
+
+### Reporting
+- Daily breakdown of work hours
+- Calculate earnings based on job rates
+- View totals across all jobs
+- Export functionality (future feature)
+
+### Authentication
+- Email and password sign-up/in
+- Secure session management
+- Password reset functionality
+- Anonymous sign-in option
+
+## Architecture
+
+This app follows a feature-first architecture with clean architecture principles:
+
+- **Presentation Layer**: UI components and screens
+- **Application Layer**: Business logic and use cases
+- **Domain Layer**: Core business entities and rules
+- **Data Layer**: Repositories and data sources
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## License
+
+This project is licensed under the MIT License - see the [LICENSE.md](LICENSE.md) file for details.
+
+## Support
+
+For support and questions:
+- Create an issue in the GitHub repository
+- Check the documentation
+- Review existing issues and discussions
+
+---
+
+Built with ❤️ using Flutter and Firebase
